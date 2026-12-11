@@ -1,57 +1,125 @@
 <!DOCTYPE html>
 <html lang="ru">
-
 <head>
-    <meta charset=" UTF-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Трюки с Гиперссылками</title>
+    <title>Трюки с гиперссылками</title>
+    <script>
+        const themeKey = 'featuresWithLinks-theme';
+
+        try {
+            if (localStorage.getItem(themeKey) === 'light') {
+                document.documentElement.dataset.theme = 'light';
+            }
+        } catch {
+            // Сохранение темы зависит от доступности хранилища браузера.
+        }
+    </script>
     <link rel="stylesheet" href="style.css">
-    <link rel="shortcut icon"
-        href="https://raw.githubusercontent.com/morphIsmail/video_course_basic/master/img/favicon.ico"
-        type="image/x-icon">
-    <script src="https://use.fontawesome.com/441850b1c5.js"></script>
 </head>
-
 <body>
-    <div class="container">
-        <h1>Трюки с Гиперссылками</h1>
+    <main class="container">
+        <header class="intro">
+            <button type="button" class="theme-toggle" id="theme-toggle" hidden>Светлая тема</button>
+            <h1>Трюки с гиперссылками</h1>
+            <p>Откройте ссылку, чтобы увидеть её в действии, или скопируйте HTML для своего проекта.</p>
+        </header>
 
-        <div class="links">
-            <a href="sms:89085139244">СМС для 89085139244</a>
-            <div class="code">&lt;a href="sms:89085139244"&gt;Text&lt;/a&gt;</div>
-
-            <a href="sms:89085139244?body=Привет">СМС для 89085139244 с текстом "Привет"</a>
-            <div class="code">&lt;a href="sms:89085139244?body=Привет"&gt;Text&lt;/a&gt;</div>
-
-            <a href="sms:89085139244,+7900?body=Привет">СМС для 89085139244 и +7900 с текстом "Привет"</a>
-            <div class="code">&lt;a href="sms:89085139244,+7900?body=Привет"&gt;Text&lt;/a&gt;</div>
-
-            <a href="tel:+79085139244">Позвонить по номеру +7 (908) 513-92-44</a>
-            <div class="code">&lt;a href="tel:+79085139244"&gt;Text&lt;/a&gt;</div>
-
-            <a href="mailto:ismail_2016@mail.ru">Написать на почту ismail_2016@mail.ru</a>
-            <div class="code">&lt;a href="mailto:ismail_2016@mail.ru"&gt;Text&lt;/a&gt;</div>
-
-            <a href="https://wa.me/79085238245/?text=Привет!%20Как%20дела">Написать в WhatsApp</a>
-            <div class="code">&lt;a href="https://wa.me/79085238245/?text=Привет!%20Как%20дела"&gt;Text&lt;/a&gt;</div>
-
-            <a href="https://t.me/morph1995">Написать в Telegram</a>
-            <div class="code">&lt;a href="https://t.me/morph1995"&gt;Text&lt;/a&gt;</div>
-        </div>
-
-        <div class="bottom">
-            <div class="text">
-                <h2>Автору на <i class="fa fa-coffee"></i></h2>
-                <a target="_blank" href="https://boosty.to/itdoctor/donate">Boosty</a>
+        <section class="encoder" aria-labelledby="encoder-heading">
+            <h2 id="encoder-heading">Кодирование текста для ссылки</h2>
+            <p id="encoder-help">Вставьте результат после <code>?body=</code> в СМС-ссылке или после <code>?text=</code> в ссылке WhatsApp. Кодирование помогает передать пробелы, кириллицу и символы вроде <code>&amp;</code> и <code>#</code> как часть сообщения.</p>
+            <div class="encoder-fields">
+                <label for="message">Текст сообщения
+                    <textarea id="message" rows="3" aria-describedby="encoder-help" placeholder="Например, Привет!"></textarea>
+                </label>
+                <label for="encoded-message">Закодированный текст
+                    <textarea id="encoded-message" rows="3" readonly></textarea>
+                </label>
             </div>
-            <div class="social">
-                <a target="_blank" href="https://www.youtube.com/c/ITDoctor"><i class="fa fa-youtube-play"></i></a>
-                <a target="_blank" href="https://t.me/itdoctorstudio"><i class="fa fa-telegram"></i></a>
-                <a target="_blank" href="https://github.com/morphIsmail"><i class="fa fa-github"></i></a>
-                <a target="_blank" href="https://vk.com/itdoctorstudio"><i class="fa fa-vk"></i></a>
-            </div>
-        </div>
-    </div>
+        </section>
+
+        <section aria-labelledby="sms-heading">
+            <h2 id="sms-heading">СМС</h2>
+            <ul class="examples examples-sms">
+                <li class="example">
+                    <a href="sms:+79085139244">СМС на +7 (908) 513-92-44 <span aria-hidden="true">↗</span></a>
+                    <code>&lt;a href="sms:+79085139244"&gt;Отправить СМС&lt;/a&gt;</code>
+                </li>
+                <li class="example">
+                    <a href="sms:+79085139244?body=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82">СМС с текстом «Привет» <span aria-hidden="true">↗</span></a>
+                    <code>&lt;a href="sms:+79085139244?body=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82"&gt;Отправить СМС&lt;/a&gt;</code>
+                </li>
+                <li class="example">
+                    <a href="sms:+12025550123,+12025550124?body=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82">СМС на два тестовых номера <span aria-hidden="true">↗</span></a>
+                    <code>&lt;a href="sms:+12025550123,+12025550124?body=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82"&gt;Отправить СМС&lt;/a&gt;</code>
+                </li>
+            </ul>
+        </section>
+
+        <section aria-labelledby="contacts-heading">
+            <h2 id="contacts-heading">Звонки, почта и мессенджеры</h2>
+            <ul class="examples">
+                <li class="example">
+                    <a href="tel:+79085139244">Позвонить по номеру +7 (908) 513-92-44 <span aria-hidden="true">↗</span></a>
+                    <code>&lt;a href="tel:+79085139244"&gt;Позвонить&lt;/a&gt;</code>
+                </li>
+                <li class="example">
+                    <a href="mailto:ismail_2016@mail.ru">Написать на ismail_2016@mail.ru <span aria-hidden="true">↗</span></a>
+                    <code>&lt;a href="mailto:ismail_2016@mail.ru"&gt;Написать на почту&lt;/a&gt;</code>
+                </li>
+                <li class="example">
+                    <a href="https://wa.me/79085238245?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%9A%D0%B0%D0%BA%20%D0%B4%D0%B5%D0%BB%D0%B0">Написать в WhatsApp <span aria-hidden="true">↗</span></a>
+                    <code>&lt;a href="https://wa.me/79085238245?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%9A%D0%B0%D0%BA%20%D0%B4%D0%B5%D0%BB%D0%B0"&gt;Открыть WhatsApp&lt;/a&gt;</code>
+                </li>
+                <li class="example">
+                    <a href="https://t.me/morph1995">Написать в Telegram <span aria-hidden="true">↗</span></a>
+                    <code>&lt;a href="https://t.me/morph1995"&gt;Открыть Telegram&lt;/a&gt;</code>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="container footer">
+        <a href="https://boosty.to/itdoctor/donate" target="_blank" rel="noopener">Поддержать автора на Boosty</a>
+        <nav aria-label="Ссылки ITDoctor">
+            <a href="https://www.youtube.com/c/ITDoctor" target="_blank" rel="noopener">YouTube</a>
+            <a href="https://t.me/itdoctorstudio" target="_blank" rel="noopener">Telegram</a>
+            <a href="https://github.com/morphIsmail" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://vk.com/itdoctorstudio" target="_blank" rel="noopener">ВКонтакте</a>
+        </nav>
+    </footer>
+    <script>
+        const themeToggle = document.querySelector('#theme-toggle');
+        const page = document.documentElement;
+
+        function updateThemeToggle() {
+            themeToggle.textContent = page.dataset.theme === 'light' ? 'Тёмная тема' : 'Светлая тема';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const theme = page.dataset.theme === 'light' ? 'dark' : 'light';
+            page.dataset.theme = theme;
+            updateThemeToggle();
+
+            try {
+                localStorage.setItem(themeKey, theme);
+            } catch {
+                // Тему всё равно можно переключать на открытой странице.
+            }
+        });
+
+        updateThemeToggle();
+        themeToggle.hidden = false;
+
+        const message = document.querySelector('#message');
+        const encodedMessage = document.querySelector('#encoded-message');
+
+        function encodeMessage() {
+            encodedMessage.value = encodeURIComponent(message.value);
+        }
+
+        message.addEventListener('input', encodeMessage);
+        encodeMessage();
+    </script>
 </body>
-
 </html>
